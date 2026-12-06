@@ -7,7 +7,9 @@ SCRIPT = Path(__file__).resolve().parents[2] / "tools" / "fetch_data.py"
 
 
 def _run(*args):
-    return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *args], check=False, capture_output=True, text=True
+    )
 
 
 def test_hash_erroneo_sale_1_y_no_deja_fichero(tmp_path):

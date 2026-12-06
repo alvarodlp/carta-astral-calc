@@ -104,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 return 1
             tmp.replace(target)
-        except Exception as exc:  # red o copia fallida
+        except Exception as exc:  # noqa: BLE001 - red o copia fallida
             print(f"ERROR al obtener {name}: {exc}", file=sys.stderr)
             return 1
         finally:
