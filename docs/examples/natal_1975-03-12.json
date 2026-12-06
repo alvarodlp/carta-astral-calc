@@ -1,0 +1,525 @@
+{
+  "schema_version": "chart.v1",
+  "engine": {
+    "name": "kerykeion",
+    "version": "6.1.1",
+    "ephemeris": "libephemeris 4.1.0",
+    "api": "1"
+  },
+  "bodies": [
+    {
+      "id": "sun",
+      "lon": 351.0174085074222,
+      "sign": "pisces",
+      "sign_deg": 21.017408507422203,
+      "house": 1,
+      "retrograde": false,
+      "speed": 0.9985857267629966,
+      "precision_class": "ephemeris",
+      "dignities": []
+    },
+    {
+      "id": "moon",
+      "lon": 342.7037998763606,
+      "sign": "pisces",
+      "sign_deg": 12.70379987636062,
+      "house": 1,
+      "retrograde": false,
+      "speed": 11.888700891350789,
+      "precision_class": "ephemeris",
+      "dignities": []
+    },
+    {
+      "id": "mercury",
+      "lon": 324.49997953604316,
+      "sign": "aquarius",
+      "sign_deg": 24.499979536043156,
+      "house": 1,
+      "retrograde": false,
+      "speed": 1.2268757934651047,
+      "precision_class": "ephemeris",
+      "dignities": []
+    },
+    {
+      "id": "venus",
+      "lon": 20.65441669683938,
+      "sign": "aries",
+      "sign_deg": 20.65441669683938,
+      "house": 2,
+      "retrograde": false,
+      "speed": 1.2213190396241067,
+      "precision_class": "ephemeris",
+      "dignities": [
+        {
+          "type": "detriment",
+          "tradition": "traditional"
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "lon": 306.7841138874975,
+      "sign": "aquarius",
+      "sign_deg": 6.784113887497483,
+      "house": 12,
+      "retrograde": false,
+      "speed": 0.7555472989107882,
+      "precision_class": "ephemeris",
+      "dignities": []
+    },
+    {
+      "id": "jupiter",
+      "lon": 358.43476263940124,
+      "sign": "pisces",
+      "sign_deg": 28.434762639401242,
+      "house": 1,
+      "retrograde": false,
+      "speed": 0.2414363640754883,
+      "precision_class": "ephemeris",
+      "dignities": [
+        {
+          "type": "domicile",
+          "tradition": "traditional"
+        }
+      ]
+    },
+    {
+      "id": "saturn",
+      "lon": 101.94753674966773,
+      "sign": "cancer",
+      "sign_deg": 11.947536749667734,
+      "house": 5,
+      "retrograde": true,
+      "speed": -0.0039973300141212,
+      "precision_class": "ephemeris",
+      "dignities": [
+        {
+          "type": "detriment",
+          "tradition": "traditional"
+        }
+      ]
+    },
+    {
+      "id": "uranus",
+      "lon": 211.96227774972985,
+      "sign": "scorpio",
+      "sign_deg": 1.96227774972985,
+      "house": 8,
+      "retrograde": true,
+      "speed": -0.028548068593661415,
+      "precision_class": "ephemeris",
+      "dignities": []
+    },
+    {
+      "id": "neptune",
+      "lon": 251.79466837706892,
+      "sign": "sagittarius",
+      "sign_deg": 11.794668377068916,
+      "house": 10,
+      "retrograde": false,
+      "speed": 0.0012331633508716057,
+      "precision_class": "ephemeris",
+      "dignities": []
+    },
+    {
+      "id": "pluto",
+      "lon": 188.35897112083853,
+      "sign": "libra",
+      "sign_deg": 8.358971120838532,
+      "house": 7,
+      "retrograde": true,
+      "speed": -0.026193377865496373,
+      "precision_class": "ephemeris",
+      "dignities": []
+    },
+    {
+      "id": "chiron",
+      "lon": 22.04911604629826,
+      "sign": "aries",
+      "sign_deg": 22.04911604629826,
+      "house": 2,
+      "retrograde": false,
+      "speed": 0.05292317068073616,
+      "precision_class": "ephemeris",
+      "dignities": []
+    },
+    {
+      "id": "true_node",
+      "lon": 243.8849105268145,
+      "sign": "sagittarius",
+      "sign_deg": 3.884910526814508,
+      "house": 9,
+      "retrograde": true,
+      "speed": -0.23471297390756263,
+      "precision_class": "analytical",
+      "dignities": []
+    },
+    {
+      "id": "mean_lilith",
+      "lon": 333.89578165944215,
+      "sign": "pisces",
+      "sign_deg": 3.89578165944215,
+      "house": 1,
+      "retrograde": false,
+      "speed": 0.11202935517007907,
+      "precision_class": "analytical",
+      "dignities": []
+    },
+    {
+      "id": "part_of_fortune",
+      "lon": 332.1816066569765,
+      "sign": "pisces",
+      "sign_deg": 2.1816066569764985,
+      "house": 1,
+      "retrograde": false,
+      "speed": null,
+      "precision_class": "ephemeris",
+      "dignities": []
+    }
+  ],
+  "angles": {
+    "asc": {
+      "lon": 323.86799802591486,
+      "sign": "aquarius",
+      "sign_deg": 23.867998025914858
+    },
+    "mc": {
+      "lon": 249.70188598465262,
+      "sign": "sagittarius",
+      "sign_deg": 9.70188598465262
+    },
+    "dsc": {
+      "lon": 143.86799802591486,
+      "sign": "leo",
+      "sign_deg": 23.867998025914858
+    },
+    "ic": {
+      "lon": 69.70188598465262,
+      "sign": "gemini",
+      "sign_deg": 9.70188598465262
+    }
+  },
+  "houses": [
+    {
+      "n": 1,
+      "sign": "aquarius",
+      "cusp_lon": 323.86799802591486,
+      "sign_deg": 23.867998025914858
+    },
+    {
+      "n": 2,
+      "sign": "aries",
+      "cusp_lon": 11.585899190740076,
+      "sign_deg": 11.585899190740076
+    },
+    {
+      "n": 3,
+      "sign": "taurus",
+      "cusp_lon": 45.361195188961474,
+      "sign_deg": 15.361195188961474
+    },
+    {
+      "n": 4,
+      "sign": "gemini",
+      "cusp_lon": 69.70188598465262,
+      "sign_deg": 9.70188598465262
+    },
+    {
+      "n": 5,
+      "sign": "cancer",
+      "cusp_lon": 90.7533524949597,
+      "sign_deg": 0.7533524949596995
+    },
+    {
+      "n": 6,
+      "sign": "cancer",
+      "cusp_lon": 113.17207772445846,
+      "sign_deg": 23.17207772445846
+    },
+    {
+      "n": 7,
+      "sign": "leo",
+      "cusp_lon": 143.86799802591486,
+      "sign_deg": 23.867998025914858
+    },
+    {
+      "n": 8,
+      "sign": "libra",
+      "cusp_lon": 191.58589919074007,
+      "sign_deg": 11.585899190740065
+    },
+    {
+      "n": 9,
+      "sign": "scorpio",
+      "cusp_lon": 225.36119518896146,
+      "sign_deg": 15.36119518896146
+    },
+    {
+      "n": 10,
+      "sign": "sagittarius",
+      "cusp_lon": 249.70188598465262,
+      "sign_deg": 9.70188598465262
+    },
+    {
+      "n": 11,
+      "sign": "capricorn",
+      "cusp_lon": 270.7533524949597,
+      "sign_deg": 0.7533524949596995
+    },
+    {
+      "n": 12,
+      "sign": "capricorn",
+      "cusp_lon": 293.17207772445846,
+      "sign_deg": 23.17207772445846
+    }
+  ],
+  "aspects": [
+    {
+      "a": "sun",
+      "b": "moon",
+      "type": "conjunction",
+      "orb": 8.313608631061584,
+      "applying": true
+    },
+    {
+      "a": "sun",
+      "b": "jupiter",
+      "type": "conjunction",
+      "orb": 7.417354131979039,
+      "applying": true
+    },
+    {
+      "a": "sun",
+      "b": "saturn",
+      "type": "trine",
+      "orb": 9.06987175775447,
+      "applying": false
+    },
+    {
+      "a": "sun",
+      "b": "neptune",
+      "type": "square",
+      "orb": 9.222740130353287,
+      "applying": false
+    },
+    {
+      "a": "moon",
+      "b": "saturn",
+      "type": "trine",
+      "orb": 0.7562631266928861,
+      "applying": false
+    },
+    {
+      "a": "moon",
+      "b": "neptune",
+      "type": "square",
+      "orb": 0.9091314992917034,
+      "applying": false
+    },
+    {
+      "a": "moon",
+      "b": "true_node",
+      "type": "square",
+      "orb": 8.818889349546112,
+      "applying": false
+    },
+    {
+      "a": "moon",
+      "b": "mean_lilith",
+      "type": "conjunction",
+      "orb": 8.80801821691847,
+      "applying": false
+    },
+    {
+      "a": "mercury",
+      "b": "venus",
+      "type": "sextile",
+      "orb": 3.845562839203751,
+      "applying": false
+    },
+    {
+      "a": "mercury",
+      "b": "chiron",
+      "type": "sextile",
+      "orb": 2.450863489744904,
+      "applying": false
+    },
+    {
+      "a": "mercury",
+      "b": "asc",
+      "type": "conjunction",
+      "orb": 0.6319815101282984,
+      "applying": true
+    },
+    {
+      "a": "venus",
+      "b": "chiron",
+      "type": "conjunction",
+      "orb": 1.3946993494589037,
+      "applying": true
+    },
+    {
+      "a": "mars",
+      "b": "uranus",
+      "type": "square",
+      "orb": 4.821836137767633,
+      "applying": false
+    },
+    {
+      "a": "mars",
+      "b": "neptune",
+      "type": "sextile",
+      "orb": 5.010554489571433,
+      "applying": true
+    },
+    {
+      "a": "mars",
+      "b": "pluto",
+      "type": "trine",
+      "orb": 1.5748572333410493,
+      "applying": true
+    },
+    {
+      "a": "mars",
+      "b": "true_node",
+      "type": "sextile",
+      "orb": 2.899203360682975,
+      "applying": false
+    },
+    {
+      "a": "jupiter",
+      "b": "true_node",
+      "type": "trine",
+      "orb": 5.450147887413266,
+      "applying": true
+    },
+    {
+      "a": "saturn",
+      "b": "neptune",
+      "type": "quincunx",
+      "orb": 0.15286837259881736,
+      "applying": true
+    },
+    {
+      "a": "saturn",
+      "b": "pluto",
+      "type": "square",
+      "orb": 3.588565628829201,
+      "applying": false
+    },
+    {
+      "a": "uranus",
+      "b": "mean_lilith",
+      "type": "trine",
+      "orb": 1.9335039097123001,
+      "applying": false
+    },
+    {
+      "a": "neptune",
+      "b": "pluto",
+      "type": "sextile",
+      "orb": 3.435697256230384,
+      "applying": false
+    },
+    {
+      "a": "neptune",
+      "b": "mc",
+      "type": "conjunction",
+      "orb": 2.0927823924162965,
+      "applying": true
+    },
+    {
+      "a": "pluto",
+      "b": "true_node",
+      "type": "sextile",
+      "orb": 4.474060594024024,
+      "applying": false
+    },
+    {
+      "a": "true_node",
+      "b": "mean_lilith",
+      "type": "square",
+      "orb": 0.010871132627642055,
+      "applying": false
+    }
+  ],
+  "limitations": [],
+  "calc_profile": {
+    "version": "calc-profile.1",
+    "zodiac": "tropical",
+    "house_system": "placidus",
+    "house_system_fallback": {
+      "system": "porphyry",
+      "limitation": "house_system_fallback_porphyry",
+      "trigger": "kerykeion polar_house_fallbacks (umbral ≈ 66,56°)"
+    },
+    "lunar_node": "true",
+    "lilith": "mean",
+    "aspects": [
+      "conjunction",
+      "opposition",
+      "trine",
+      "square",
+      "sextile",
+      "quincunx"
+    ],
+    "orbs": {
+      "luminaries": {
+        "members": [
+          "sun",
+          "moon"
+        ],
+        "major": 10,
+        "sextile": 8,
+        "quincunx": 3
+      },
+      "personal": {
+        "members": [
+          "mercury",
+          "venus",
+          "mars"
+        ],
+        "major": 7,
+        "sextile": 7,
+        "quincunx": 3
+      },
+      "social_transpersonal": {
+        "members": [
+          "jupiter",
+          "saturn",
+          "uranus",
+          "neptune",
+          "pluto"
+        ],
+        "major": 6,
+        "sextile": 6,
+        "quincunx": 3
+      },
+      "points": {
+        "members": [
+          "chiron",
+          "true_node",
+          "mean_lilith"
+        ],
+        "major": 3,
+        "sextile": 3,
+        "quincunx": 3
+      }
+    },
+    "orb_rule": "max_of_pair",
+    "angle_aspects": [
+      "conjunction"
+    ],
+    "angle_conjunction_orb": "body_orb",
+    "no_aspects": [
+      "part_of_fortune"
+    ],
+    "part_of_fortune": "sect: day ASC+Moon-Sun, night ASC+Sun-Moon",
+    "dignities": "traditional + modern co-rulers as domicile (uranus/aquarius, neptune/pisces, pluto/scorpio)",
+    "date_range_utc": {
+      "min": "1850-01-01T00:00:00Z",
+      "max_exclusive": "2150-01-01T00:00:00Z"
+    },
+    "delta_t_model": "libephemeris default (smh2016)"
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "components": {
+    "schemas": {
+      "AnglePoint": {
+        "additionalProperties": false,
+        "properties": {
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "sign": {
+            "enum": [
+              "aries",
+              "taurus",
+              "gemini",
+              "cancer",
+              "leo",
+              "virgo",
+              "libra",
+              "scorpio",
+              "sagittarius",
+              "capricorn",
+              "aquarius",
+              "pisces"
+            ],
+            "title": "Sign",
+            "type": "string"
+          },
+          "sign_deg": {
+            "title": "Sign Deg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lon",
+          "sign",
+          "sign_deg"
+        ],
+        "title": "AnglePoint",
+        "type": "object"
+      },
+      "Angles": {
+        "additionalProperties": false,
+        "properties": {
+          "asc": {
+            "$ref": "#/components/schemas/AnglePoint"
+          },
+          "dsc": {
+            "$ref": "#/components/schemas/AnglePoint"
+          },
+          "ic": {
+            "$ref": "#/components/schemas/AnglePoint"
+          },
+          "mc": {
+            "$ref": "#/components/schemas/AnglePoint"
+          }
+        },
+        "required": [
+          "asc",
+          "mc",
+          "dsc",
+          "ic"
+        ],
+        "title": "Angles",
+        "type": "object"
+      },
+      "Aspect": {
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "title": "A",
+            "type": "string"
+          },
+          "applying": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applying"
+          },
+          "b": {
+            "title": "B",
+            "type": "string"
+          },
+          "orb": {
+            "minimum": 0.0,
+            "title": "Orb",
+            "type": "number"
+          },
+          "type": {
+            "enum": [
+              "conjunction",
+              "opposition",
+              "trine",
+              "square",
+              "sextile",
+              "quincunx"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "type",
+          "orb",
+          "applying"
+        ],
+        "title": "Aspect",
+        "type": "object"
+      },
+      "Body": {
+        "additionalProperties": false,
+        "properties": {
+          "dignities": {
+            "items": {
+              "$ref": "#/components/schemas/Dignity"
+            },
+            "title": "Dignities",
+            "type": "array"
+          },
+          "house": {
+            "anyOf": [
+              {
+                "maximum": 12.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "House"
+          },
+          "id": {
+            "enum": [
+              "sun",
+              "moon",
+              "mercury",
+              "venus",
+              "mars",
+              "jupiter",
+              "saturn",
+              "uranus",
+              "neptune",
+              "pluto",
+              "chiron",
+              "true_node",
+              "mean_lilith",
+              "part_of_fortune"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "precision_class": {
+            "title": "Precision Class",
+            "type": "string"
+          },
+          "retrograde": {
+            "title": "Retrograde",
+            "type": "boolean"
+          },
+          "sign": {
+            "enum": [
+              "aries",
+              "taurus",
+              "gemini",
+              "cancer",
+              "leo",
+              "virgo",
+              "libra",
+              "scorpio",
+              "sagittarius",
+              "capricorn",
+              "aquarius",
+              "pisces"
+            ],
+            "title": "Sign",
+            "type": "string"
+          },
+          "sign_deg": {
+            "title": "Sign Deg",
+            "type": "number"
+          },
+          "speed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speed"
+          }
+        },
+        "required": [
+          "id",
+          "lon",
+          "sign",
+          "sign_deg",
+          "house",
+          "retrograde",
+          "speed",
+          "precision_class",
+          "dignities"
+        ],
+        "title": "Body",
+        "type": "object"
+      },
+      "ChartV1Body": {
+        "additionalProperties": false,
+        "properties": {
+          "angles": {
+            "$ref": "#/components/schemas/Angles"
+          },
+          "aspects": {
+            "items": {
+              "$ref": "#/components/schemas/Aspect"
+            },
+            "title": "Aspects",
+            "type": "array"
+          },
+          "bodies": {
+            "items": {
+              "$ref": "#/components/schemas/Body"
+            },
+            "title": "Bodies",
+            "type": "array"
+          },
+          "calc_profile": {
+            "additionalProperties": true,
+            "title": "Calc Profile",
+            "type": "object"
+          },
+          "engine": {
+            "$ref": "#/components/schemas/Engine"
+          },
+          "houses": {
+            "items": {
+              "$ref": "#/components/schemas/House"
+            },
+            "title": "Houses",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "chart.v1",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "engine",
+          "bodies",
+          "angles",
+          "houses",
+          "aspects",
+          "limitations",
+          "calc_profile"
+        ],
+        "title": "ChartV1Body",
+        "type": "object"
+      },
+      "Dignity": {
+        "additionalProperties": false,
+        "properties": {
+          "tradition": {
+            "enum": [
+              "traditional",
+              "modern_coruler"
+            ],
+            "title": "Tradition",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "domicile",
+              "exaltation",
+              "detriment",
+              "fall"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "tradition"
+        ],
+        "title": "Dignity",
+        "type": "object"
+      },
+      "Engine": {
+        "additionalProperties": false,
+        "properties": {
+          "api": {
+            "title": "Api",
+            "type": "string"
+          },
+          "ephemeris": {
+            "title": "Ephemeris",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "ephemeris",
+          "api"
+        ],
+        "title": "Engine",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "House": {
+        "additionalProperties": false,
+        "properties": {
+          "cusp_lon": {
+            "title": "Cusp Lon",
+            "type": "number"
+          },
+          "n": {
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "N",
+            "type": "integer"
+          },
+          "sign": {
+            "enum": [
+              "aries",
+              "taurus",
+              "gemini",
+              "cancer",
+              "leo",
+              "virgo",
+              "libra",
+              "scorpio",
+              "sagittarius",
+              "capricorn",
+              "aquarius",
+              "pisces"
+            ],
+            "title": "Sign",
+            "type": "string"
+          },
+          "sign_deg": {
+            "title": "Sign Deg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "n",
+          "sign",
+          "cusp_lon",
+          "sign_deg"
+        ],
+        "title": "House",
+        "type": "object"
+      },
+      "NatalRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "lat": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon",
+            "type": "number"
+          },
+          "utc": {
+            "format": "date-time",
+            "title": "Utc",
+            "type": "string"
+          }
+        },
+        "required": [
+          "utc",
+          "lat",
+          "lon"
+        ],
+        "title": "NatalRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Servicio de cálculo de cartas natales (chart.v1). Software libre bajo AGPL-3.0-or-later: el código fuente está disponible en la URL indicada en `source_url` de `GET /v1/version`.",
+    "title": "carta-astral-calc",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Health Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/v1/natal": {
+      "post": {
+        "operationId": "natal_v1_natal_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Calc-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Calc-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NatalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartV1Body"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Carta natal chart.v1 desde instante UTC y coordenadas"
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "operationId": "version_v1_version_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Version V1 Version Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Version"
+      }
+    }
+  }
+}

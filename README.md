@@ -34,6 +34,36 @@ el modo `leb` por defecto y el modo `auto` llama a JPL Horizons en cada carta (l
 En su lugar se usa `base_asteroids.leb2` (release `data-v4` de libephemeris), verificado por hash: Quirón
 sale con `source="LEB"` y coincide con Swiss Ephemeris a <= 0,75". Un autotest de arranque lo comprueba.
 
-## API y Docker
+## API
 
-Se documentan al completar los planes correspondientes de la fase.
+Todos los cuerpos son JSON. `/health` y `/v1/version` no requieren clave; `/v1/natal` exige la cabecera `X-Calc-Key`.
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `POST` | `/v1/natal` | `{"utc": "...Z", "lat": .., "lon": ..}` -> cuerpo `chart.v1` |
+| `GET` | `/v1/version` | Versiones del motor, perfil de cálculo, hashes de datos y `source_url` |
+| `GET` | `/health` | `{"status": "ok"}` |
+
+Rango de fechas admitido: 1850-01-01 a 2149-12-31 (UTC). Errores: `{"error": {"code": "...", "message": "..."}}`;
+los 422 incluyen `details` con `loc` y `msg`, nunca los valores enviados.
+
+```
+curl -s -X POST http://calc:8000/v1/natal \
+  -H 'X-Calc-Key: <clave-de-ejemplo>' -H 'Content-Type: application/json' \
+  -d '{"utc": "1975-03-12T05:30:00Z", "lat": 40.4168, "lon": -3.7038}'
+```
+
+Contrato: `docs/openapi.json` (regenerar con `uv run python tools/export_openapi.py`; `--check` para verificar),
+ejemplo en `docs/examples/natal_1975-03-12.json` y perfil en `docs/CALC_PROFILE.md`.
+Con `CALC_ENV=prod` (por defecto) el arranque exige `CALC_API_KEY` de al menos 32 caracteres y se
+desactivan `/docs` y `/redoc`.
+
+## Privacidad
+
+El servicio no tiene estado: no escribe en disco, no abre conexiones salientes (política `sealed` de
+libephemeris) y no registra cuerpos de petición ni coordenadas ni instantes. Los tests lo verifican.
+Debe desplegarse solo en red interna.
+
+## Docker
+
+Se documenta al completar el plan correspondiente de la fase.
