@@ -1,0 +1,37 @@
+[project]
+name = "carta-astral-calc"
+version = "0.1.0"
+description = "Servicio de cálculo de cartas natales (sin estado): UTC + lat/lon -> chart.v1 y rueda SVG"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = "==3.12.*"
+dependencies = [
+    "kerykeion==6.1.1",
+    "libephemeris==4.1.0",
+    "fastapi==0.165.2",
+    "uvicorn==0.55.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+    "ruff==0.17.6",
+    "weasyprint==70.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "golden: tests dorados contra Swiss Ephemeris",
+    "svg: tests de rueda SVG y render WeasyPrint",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
