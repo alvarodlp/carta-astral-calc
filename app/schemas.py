@@ -102,3 +102,13 @@ class ChartV1Body(_Strict):
     aspects: list[Aspect]
     limitations: list[str]
     calc_profile: dict[str, Any]
+
+
+ChartTheme = Literal["classic", "dark", "black-and-white"]
+
+
+class WheelRequest(NatalRequest):
+    """Petición de rueda SVG: mismos datos que `/v1/natal` más opciones visuales (D-14)."""
+
+    theme: ChartTheme = "classic"
+    transparent_background: bool = False

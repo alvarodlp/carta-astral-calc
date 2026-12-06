@@ -462,6 +462,51 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "WheelRequest": {
+        "additionalProperties": false,
+        "description": "Petición de rueda SVG: mismos datos que `/v1/natal` más opciones visuales (D-14).",
+        "properties": {
+          "lat": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon",
+            "type": "number"
+          },
+          "theme": {
+            "default": "classic",
+            "enum": [
+              "classic",
+              "dark",
+              "black-and-white"
+            ],
+            "title": "Theme",
+            "type": "string"
+          },
+          "transparent_background": {
+            "default": false,
+            "title": "Transparent Background",
+            "type": "boolean"
+          },
+          "utc": {
+            "format": "date-time",
+            "title": "Utc",
+            "type": "string"
+          }
+        },
+        "required": [
+          "utc",
+          "lat",
+          "lon"
+        ],
+        "title": "WheelRequest",
+        "type": "object"
       }
     }
   },
@@ -490,6 +535,58 @@
           }
         },
         "summary": "Health"
+      }
+    },
+    "/v1/aspect-grid": {
+      "post": {
+        "operationId": "aspect_grid_v1_aspect_grid_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Calc-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Calc-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WheelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "image/svg+xml": {}
+            },
+            "description": "SVG en español"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rejilla de aspectos SVG (en español, sin datos personales)"
       }
     },
     "/v1/natal": {
@@ -566,6 +663,58 @@
           }
         },
         "summary": "Version"
+      }
+    },
+    "/v1/wheel": {
+      "post": {
+        "operationId": "wheel_v1_wheel_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Calc-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Calc-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WheelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "image/svg+xml": {}
+            },
+            "description": "SVG en español"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rueda natal SVG (solo la rueda, en español, sin datos personales)"
       }
     }
   }
