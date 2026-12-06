@@ -10,8 +10,9 @@ from app.settings import get_settings
 def require_calc_key(x_calc_key: str | None = Header(default=None, alias="X-Calc-Key")) -> None:
     """Exige la clave del servicio. Sin clave configurada, siempre 401 (nunca abierto)."""
     key = get_settings().api_key
-    if key is None or x_calc_key is None:
+    secreto = key.get_secret_value() if key is not None else ""
+    # Una clave configurada vacía nunca autentica (ni siquiera con la cabecera vacía).
+    if not secreto or not x_calc_key:
         raise HTTPException(status_code=401, detail="unauthorized")
-    esperado = key.get_secret_value().encode()
-    if not hmac.compare_digest(x_calc_key.encode(), esperado):
+    if not hmac.compare_digest(x_calc_key.encode(), secreto.encode()):
         raise HTTPException(status_code=401, detail="unauthorized")
