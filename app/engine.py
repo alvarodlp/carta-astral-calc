@@ -30,6 +30,9 @@ ACTIVE_POINTS = [
     "Pluto", "Chiron", "True_North_Lunar_Node", "Mean_Lilith", "Pars_Fortunae",
     "Ascendant", "Medium_Coeli",
 ]  # fmt: skip
+POINTS_NO_ANGLES = [
+    p for p in ACTIVE_POINTS if p not in ("Ascendant", "Medium_Coeli", "Pars_Fortunae")
+]
 SUBJECT_NAME = "Carta natal"
 NEUTRAL_CITY = "-"
 NEUTRAL_NATION = "--"
@@ -40,7 +43,7 @@ class EngineSelfTestError(RuntimeError):
     """El motor no cumple las condiciones de precisión esperadas."""
 
 
-def build_subject(utc: datetime, lat: float, lon: float):
+def build_subject(utc: datetime, lat: float, lon: float, active_points: list[str] | None = None):
     """Construye el sujeto astrológico desde un instante UTC (Placidus, tropical)."""
     offset = utc.utcoffset()
     if offset is None or offset.total_seconds() != 0:
@@ -57,7 +60,7 @@ def build_subject(utc: datetime, lat: float, lon: float):
         lat=lat,
         zodiac_type="Tropical",
         houses_system_identifier="P",
-        active_points=ACTIVE_POINTS,
+        active_points=active_points or ACTIVE_POINTS,
     )
 
 

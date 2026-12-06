@@ -17,4 +17,4 @@ router = APIRouter(prefix="/v1")
 def natal(req: NatalRequest) -> ChartV1Body:
     # Síncrono: Kerykeion usa un RLock global; FastAPI lo ejecuta en el pool de hilos.
     with calculo_sin_pii():
-        return compute_chart(req.utc, req.lat, req.lon).body
+        return compute_chart(req.utc, req.lat, req.lon, req.time_precision).body

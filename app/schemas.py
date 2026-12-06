@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 DATE_MIN = datetime(1850, 1, 1, tzinfo=UTC)
 DATE_MAX_EXCLUSIVE = datetime(2150, 1, 1, tzinfo=UTC)
@@ -21,6 +21,10 @@ BodyId = Literal[
 AspectType = Literal["conjunction", "opposition", "trine", "square", "sextile", "quincunx"]
 
 
+TimePrecision = Literal["exact", "approx", "unknown"]
+_UNKNOWN_CODES = ("no_angles", "no_houses", "no_part_of_fortune")
+
+
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -29,6 +33,7 @@ class NatalRequest(_Strict):
     utc: AwareDatetime
     lat: float = Field(ge=-90, le=90, allow_inf_nan=False)
     lon: float = Field(ge=-180, le=180, allow_inf_nan=False)
+    time_precision: TimePrecision = "exact"
 
     @field_validator("utc")
     @classmethod
@@ -95,13 +100,31 @@ class Engine(_Strict):
 
 class ChartV1Body(_Strict):
     schema_version: Literal["chart.v1"]
+    time_precision: TimePrecision
     engine: Engine
     bodies: list[Body]
-    angles: Angles
+    angles: Angles | None
     houses: list[House]
     aspects: list[Aspect]
     limitations: list[str]
     calc_profile: dict[str, Any]
+
+    @model_validator(mode="after")
+    def _modo_coherente(self) -> ChartV1Body:
+        if self.time_precision == "unknown":
+            if self.angles is not None or self.houses:
+                raise ValueError("modo unknown: no puede haber ángulos ni casas")
+            if any(b.house is not None for b in self.bodies):
+                raise ValueError("modo unknown: los cuerpos no llevan casa")
+            if any(b.id == "part_of_fortune" for b in self.bodies):
+                raise ValueError("modo unknown: sin Parte de la Fortuna")
+            if any({a.a, a.b} & {"asc", "mc", "part_of_fortune"} for a in self.aspects):
+                raise ValueError("modo unknown: sin aspectos a ángulos")
+            if not set(_UNKNOWN_CODES) <= set(self.limitations):
+                raise ValueError("modo unknown: faltan códigos de limitación")
+        elif self.angles is None or len(self.houses) != 12:
+            raise ValueError("modo con hora: se exigen ángulos y 12 casas")
+        return self
 
 
 ChartTheme = Literal["classic", "dark", "black-and-white"]

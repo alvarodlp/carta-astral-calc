@@ -9,7 +9,7 @@ from typing import Any
 
 from app.aspects import filter_aspects
 from app.dignities import dignities_for
-from app.engine import ACTIVE_POINTS, ChartDataFactory, build_subject
+from app.engine import ACTIVE_POINTS, POINTS_NO_ANGLES, ChartDataFactory, build_subject
 from app.profile import (
     BODY_IDS,
     CALC_PROFILE,
@@ -19,6 +19,7 @@ from app.profile import (
     KERYKEION_MAX_ORBS,
     SIGN_ORDER,
     SIGNS,
+    UNKNOWN_LIMITATIONS,
 )
 from app.schemas import ChartV1Body
 
@@ -31,6 +32,7 @@ class ComputedChart:
     body: dict[str, Any]
     chart_data: Any
     subject: Any
+    time_precision: str = "exact"
 
 
 def _sign_of(lon: float) -> str:
@@ -42,7 +44,7 @@ def _angle(lon: float) -> dict[str, Any]:
     return {"lon": lon, "sign": _sign_of(lon), "sign_deg": lon % 30}
 
 
-def _body(subject: Any, body_id: str) -> dict[str, Any]:
+def _body(subject: Any, body_id: str, with_house: bool = True) -> dict[str, Any]:
     p = getattr(subject, _KERY_BY_ID[body_id].lower())
     lon = float(p.abs_pos) % 360
     sign = SIGNS[p.sign]
@@ -51,7 +53,9 @@ def _body(subject: Any, body_id: str) -> dict[str, Any]:
         "lon": lon,
         "sign": sign,
         "sign_deg": lon % 30,
-        "house": HOUSE_NUMBERS.get(str(p.house)) if p.house is not None else None,
+        "house": (
+            HOUSE_NUMBERS.get(str(p.house)) if with_house and p.house is not None else None
+        ),
         "retrograde": bool(p.retrograde),
         "speed": None if p.speed is None else float(p.speed),
         "precision_class": str(p.precision_class),
@@ -59,35 +63,42 @@ def _body(subject: Any, body_id: str) -> dict[str, Any]:
     }
 
 
-def compute_chart(utc: datetime, lat: float, lon: float) -> ComputedChart:
-    subject = build_subject(utc, lat, lon)
+def compute_chart(
+    utc: datetime, lat: float, lon: float, time_precision: str = "exact"
+) -> ComputedChart:
+    unknown = time_precision == "unknown"
+    points = POINTS_NO_ANGLES if unknown else ACTIVE_POINTS
+    subject = build_subject(utc, lat, lon, active_points=points)
     chart_data = ChartDataFactory.create_natal_chart_data(
-        subject, active_points=ACTIVE_POINTS, active_aspects=KERYKEION_MAX_ORBS
+        subject, active_points=points, active_aspects=KERYKEION_MAX_ORBS
     )
     # La MISMA lista filtrada alimenta el JSON y la rueda.
     keep = filter_aspects(list(chart_data.aspects))
     chart_data = chart_data.model_copy(update={"aspects": keep})
 
-    bodies = [_body(subject, b) for b in CONTRACT_BODY_ORDER]
-    asc = float(subject.ascendant.abs_pos) % 360
-    mc = float(subject.medium_coeli.abs_pos) % 360
-    angles = {
-        "asc": _angle(asc),
-        "mc": _angle(mc),
-        "dsc": _angle(asc + 180),
-        "ic": _angle(mc + 180),
-    }
+    body_ids = [b for b in CONTRACT_BODY_ORDER if not (unknown and b == "part_of_fortune")]
+    bodies = [_body(subject, b, with_house=not unknown) for b in body_ids]
+    angles = None
     houses = []
-    for name in HOUSE_NAMES:
-        cusp = float(getattr(subject, name.lower()).abs_pos) % 360
-        houses.append(
-            {
-                "n": HOUSE_NUMBERS[name],
-                "sign": _sign_of(cusp),
-                "cusp_lon": cusp,
-                "sign_deg": cusp % 30,
-            }
-        )
+    if not unknown:
+        asc = float(subject.ascendant.abs_pos) % 360
+        mc = float(subject.medium_coeli.abs_pos) % 360
+        angles = {
+            "asc": _angle(asc),
+            "mc": _angle(mc),
+            "dsc": _angle(asc + 180),
+            "ic": _angle(mc + 180),
+        }
+        for name in HOUSE_NAMES:
+            cusp = float(getattr(subject, name.lower()).abs_pos) % 360
+            houses.append(
+                {
+                    "n": HOUSE_NUMBERS[name],
+                    "sign": _sign_of(cusp),
+                    "cusp_lon": cusp,
+                    "sign_deg": cusp % 30,
+                }
+            )
     aspects = [
         {
             "a": BODY_IDS[a.p1_name],
@@ -98,12 +109,13 @@ def compute_chart(utc: datetime, lat: float, lon: float) -> ComputedChart:
         }
         for a in keep
     ]
-    limitations = []
-    if getattr(subject, "polar_house_fallbacks", None):
+    limitations = list(UNKNOWN_LIMITATIONS) if unknown else []
+    if not unknown and getattr(subject, "polar_house_fallbacks", None):
         limitations.append(CALC_PROFILE["house_system_fallback"]["limitation"])
 
     body = {
         "schema_version": "chart.v1",
+        "time_precision": time_precision,
         "engine": {
             "name": "kerykeion",
             "version": importlib.metadata.version("kerykeion"),
@@ -118,4 +130,6 @@ def compute_chart(utc: datetime, lat: float, lon: float) -> ComputedChart:
         "calc_profile": CALC_PROFILE,
     }
     validated = ChartV1Body.model_validate(body).model_dump(mode="json")
-    return ComputedChart(body=validated, chart_data=chart_data, subject=subject)
+    return ComputedChart(
+        body=validated, chart_data=chart_data, subject=subject, time_precision=time_precision
+    )

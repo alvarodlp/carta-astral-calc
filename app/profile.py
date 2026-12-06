@@ -5,7 +5,10 @@ Cualquier cambio de orbes, aspectos o reglas sube el número de versión.
 
 from __future__ import annotations
 
-PROFILE_VERSION = "calc-profile.1"
+PROFILE_VERSION = "calc-profile.2"  # D-18: cualquier cambio de reglas sube la versión
+
+# Orden fijo de los códigos que declara el modo sin hora.
+UNKNOWN_LIMITATIONS = ["no_angles", "no_houses", "no_part_of_fortune"]
 
 ASPECT_TYPES = ["conjunction", "opposition", "trine", "square", "sextile", "quincunx"]
 MAJOR_ASPECTS = ["conjunction", "opposition", "trine", "square"]
@@ -105,6 +108,10 @@ CALC_PROFILE = {
     "date_range_utc": {
         "min": "1850-01-01T00:00:00Z",
         "max_exclusive": "2150-01-01T00:00:00Z",
+    },
+    "unknown_time": {
+        "omits": ["angles", "houses", "body_house", "part_of_fortune", "angle_aspects"],
+        "limitations": UNKNOWN_LIMITATIONS,
     },
     "delta_t_model": "libephemeris default (smh2016)",
 }

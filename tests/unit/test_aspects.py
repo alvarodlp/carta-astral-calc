@@ -67,5 +67,5 @@ def test_profile_serialisable_and_no_minor_aspects():
     import json
 
     json.dumps(CALC_PROFILE)
-    assert CALC_PROFILE["version"] == "calc-profile.1"
+    assert CALC_PROFILE["version"] == "calc-profile.2"
     assert len(CALC_PROFILE["aspects"]) == 6

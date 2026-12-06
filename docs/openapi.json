@@ -221,7 +221,14 @@
         "additionalProperties": false,
         "properties": {
           "angles": {
-            "$ref": "#/components/schemas/Angles"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Angles"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "aspects": {
             "items": {
@@ -263,10 +270,20 @@
             "const": "chart.v1",
             "title": "Schema Version",
             "type": "string"
+          },
+          "time_precision": {
+            "enum": [
+              "exact",
+              "approx",
+              "unknown"
+            ],
+            "title": "Time Precision",
+            "type": "string"
           }
         },
         "required": [
           "schema_version",
+          "time_precision",
           "engine",
           "bodies",
           "angles",
@@ -409,6 +426,16 @@
             "title": "Lon",
             "type": "number"
           },
+          "time_precision": {
+            "default": "exact",
+            "enum": [
+              "exact",
+              "approx",
+              "unknown"
+            ],
+            "title": "Time Precision",
+            "type": "string"
+          },
           "utc": {
             "format": "date-time",
             "title": "Utc",
@@ -487,6 +514,16 @@
               "black-and-white"
             ],
             "title": "Theme",
+            "type": "string"
+          },
+          "time_precision": {
+            "default": "exact",
+            "enum": [
+              "exact",
+              "approx",
+              "unknown"
+            ],
+            "title": "Time Precision",
             "type": "string"
           },
           "transparent_background": {
