@@ -65,6 +65,16 @@ Con `CALC_ENV=prod` (por defecto) el arranque exige `CALC_API_KEY` de al menos 3
 - Los SVG se generan con `remove_css_variables=True` (compatibles con WeasyPrint) y se les eliminan `<title>`, `<desc>` y `aria-labelledby`, que filtraban fecha, hora y lugar. Respuesta con `Cache-Control: no-store`.
 - Tests de render (`pytest -m svg`) requieren Pango (WeasyPrint) y poppler (`pdftoppm`): `brew install poppler` / `apt install poppler-utils`. En macOS: `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run pytest -m svg`.
 
+## Ventana de hora incierta
+
+`POST /v1/window` (clave `X-Calc-Key`): signos posibles, instantes exactos de cambio y casas visitadas de cada cuerpo, y signos/cambios de ASC y MC, en una ventana UTC de hasta 26 h. Contrato `window.v1` (ver `docs/openapi.json` y `docs/examples/window_*.json`).
+
+```bash
+curl -s -X POST http://calc:8000/v1/window \
+  -H "X-Calc-Key: $CALC_API_KEY" -H "Content-Type: application/json" \
+  -d '{"start_utc":"1975-03-12T03:30:00Z","end_utc":"1975-03-12T07:30:00Z","lat":40.4168,"lon":-3.7038}'
+```
+
 ## Privacidad
 
 El servicio no tiene estado: no escribe en disco, no abre conexiones salientes (política `sealed` de

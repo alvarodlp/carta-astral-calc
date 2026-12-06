@@ -23,12 +23,39 @@ def test_logs_sin_pii(client, auth_headers, caplog, capfd, payload):
         assert p not in texto, f"El log contiene {p!r}"
 
 
+VENTANA = {
+    "start_utc": "1975-03-12T05:00:00Z",
+    "end_utc": "1975-03-12T06:00:00Z",
+    "lat": 40.416775,
+    "lon": -3.703790,
+}
+
+
+def test_logs_sin_pii_window(client, auth_headers, caplog, capfd):
+    caplog.set_level(logging.DEBUG)
+    capfd.readouterr()
+    assert client.post("/v1/window", json=VENTANA, headers=auth_headers).status_code == 200
+    assert (
+        client.post("/v1/window", json={**VENTANA, "lat": 99}, headers=auth_headers).status_code
+        == 422
+    )
+    assert client.post("/v1/window", json=VENTANA).status_code == 401
+    cap = capfd.readouterr()
+    texto = "\n".join([r.getMessage() for r in caplog.records] + [cap.out, cap.err])
+    for p in PROHIBIDO:
+        assert p not in texto, f"El log contiene {p!r}"
+
+
 SECRETO = "lat=40.416775 lon=-3.703790 1975-03-12T05:30"
 
 
 @pytest.mark.parametrize(
     ("ruta", "modulo"),
-    [("/v1/natal", "app.routes.natal"), ("/v1/wheel", "app.routes.wheel")],
+    [
+        ("/v1/natal", "app.routes.natal"),
+        ("/v1/wheel", "app.routes.wheel"),
+        ("/v1/window", "app.routes.window"),
+    ],
 )
 def test_excepcion_del_motor_sin_pii(
     client, auth_headers, caplog, capfd, monkeypatch, ruta, modulo
@@ -39,10 +66,12 @@ def test_excepcion_del_motor_sin_pii(
     def _revienta(*_a, **_k):
         raise ValueError(SECRETO)
 
-    monkeypatch.setattr(importlib.import_module(modulo), "compute_chart", _revienta)
+    funcion = "compute_window" if ruta == "/v1/window" else "compute_chart"
+    monkeypatch.setattr(importlib.import_module(modulo), funcion, _revienta)
     caplog.set_level(logging.DEBUG)
     capfd.readouterr()
-    r = client.post(ruta, json=CASOS[1], headers=auth_headers)
+    payload = VENTANA if ruta == "/v1/window" else CASOS[1]
+    r = client.post(ruta, json=payload, headers=auth_headers)
     assert r.status_code == 500
     assert r.json()["error"]["code"] == "internal_error"
     cap = capfd.readouterr()

@@ -24,6 +24,10 @@ Reglas de interpretación del servicio. Viven en `app/profile.py`, `app/aspects.
 `limitations` lo declara con los códigos estables, en este orden: `no_angles`, `no_houses`,
 `no_part_of_fortune`. Longitud y signo de los cuerpos comunes coinciden con el modo `exact`.
 
+## Ventana (`window.v1`)
+
+`POST /v1/window` barre una ventana UTC de hasta 26 h (`start_utc`, `end_utc`, `lat`, `lon`; sin hora local ni lugar en texto). Muestrea con `build_subject` cada 120 s (`step_seconds`; a 60 s una ventana de 26 h no cabe en 3 s) y refina por bisección cada cambio de signo hasta 1 s. Devuelve, para los 13 cuerpos (sin Parte de la Fortuna), los signos posibles en orden de aparición, los instantes de cambio (`from_sign`/`to_sign`) y las casas visitadas; para ASC y MC, signos y cambios. Si alguna muestra cae en el respaldo polar de casas, añade `house_system_fallback_porphyry` a `limitations`. Los cambios se resuelven al segundo (el instante es el primero ya en `to_sign`).
+
 ## Aspectos
 
 Solo conjunción, oposición, trígono, cuadratura, sextil y quincuncio. Ningún aspecto menor.

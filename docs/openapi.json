@@ -544,6 +544,278 @@
         ],
         "title": "WheelRequest",
         "type": "object"
+      },
+      "WindowAngleEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/WindowSignChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "signs": {
+            "items": {
+              "enum": [
+                "aries",
+                "taurus",
+                "gemini",
+                "cancer",
+                "leo",
+                "virgo",
+                "libra",
+                "scorpio",
+                "sagittarius",
+                "capricorn",
+                "aquarius",
+                "pisces"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Signs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "signs",
+          "changes"
+        ],
+        "title": "WindowAngleEntry",
+        "type": "object"
+      },
+      "WindowAngles": {
+        "additionalProperties": false,
+        "properties": {
+          "asc": {
+            "$ref": "#/components/schemas/WindowAngleEntry"
+          },
+          "mc": {
+            "$ref": "#/components/schemas/WindowAngleEntry"
+          }
+        },
+        "required": [
+          "asc",
+          "mc"
+        ],
+        "title": "WindowAngles",
+        "type": "object"
+      },
+      "WindowBodyEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/WindowSignChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "houses": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Houses",
+            "type": "array"
+          },
+          "id": {
+            "enum": [
+              "sun",
+              "moon",
+              "mercury",
+              "venus",
+              "mars",
+              "jupiter",
+              "saturn",
+              "uranus",
+              "neptune",
+              "pluto",
+              "chiron",
+              "true_node",
+              "mean_lilith",
+              "part_of_fortune"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "signs": {
+            "items": {
+              "enum": [
+                "aries",
+                "taurus",
+                "gemini",
+                "cancer",
+                "leo",
+                "virgo",
+                "libra",
+                "scorpio",
+                "sagittarius",
+                "capricorn",
+                "aquarius",
+                "pisces"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Signs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "signs",
+          "changes",
+          "id",
+          "houses"
+        ],
+        "title": "WindowBodyEntry",
+        "type": "object"
+      },
+      "WindowRequest": {
+        "additionalProperties": false,
+        "description": "Ventana UTC a barrer (D-18): solo instantes y coordenadas, sin hora local ni lugar.",
+        "properties": {
+          "end_utc": {
+            "format": "date-time",
+            "title": "End Utc",
+            "type": "string"
+          },
+          "lat": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon",
+            "type": "number"
+          },
+          "start_utc": {
+            "format": "date-time",
+            "title": "Start Utc",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_utc",
+          "end_utc",
+          "lat",
+          "lon"
+        ],
+        "title": "WindowRequest",
+        "type": "object"
+      },
+      "WindowSignChange": {
+        "additionalProperties": false,
+        "properties": {
+          "from_sign": {
+            "enum": [
+              "aries",
+              "taurus",
+              "gemini",
+              "cancer",
+              "leo",
+              "virgo",
+              "libra",
+              "scorpio",
+              "sagittarius",
+              "capricorn",
+              "aquarius",
+              "pisces"
+            ],
+            "title": "From Sign",
+            "type": "string"
+          },
+          "to_sign": {
+            "enum": [
+              "aries",
+              "taurus",
+              "gemini",
+              "cancer",
+              "leo",
+              "virgo",
+              "libra",
+              "scorpio",
+              "sagittarius",
+              "capricorn",
+              "aquarius",
+              "pisces"
+            ],
+            "title": "To Sign",
+            "type": "string"
+          },
+          "utc": {
+            "format": "date-time",
+            "title": "Utc",
+            "type": "string"
+          }
+        },
+        "required": [
+          "utc",
+          "from_sign",
+          "to_sign"
+        ],
+        "title": "WindowSignChange",
+        "type": "object"
+      },
+      "WindowV1Body": {
+        "additionalProperties": false,
+        "properties": {
+          "angles": {
+            "$ref": "#/components/schemas/WindowAngles"
+          },
+          "bodies": {
+            "items": {
+              "$ref": "#/components/schemas/WindowBodyEntry"
+            },
+            "title": "Bodies",
+            "type": "array"
+          },
+          "calc_profile_version": {
+            "title": "Calc Profile Version",
+            "type": "string"
+          },
+          "end_utc": {
+            "format": "date-time",
+            "title": "End Utc",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "window.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "start_utc": {
+            "format": "date-time",
+            "title": "Start Utc",
+            "type": "string"
+          },
+          "step_seconds": {
+            "title": "Step Seconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "schema_version",
+          "start_utc",
+          "end_utc",
+          "step_seconds",
+          "bodies",
+          "angles",
+          "limitations",
+          "calc_profile_version"
+        ],
+        "title": "WindowV1Body",
+        "type": "object"
       }
     }
   },
@@ -752,6 +1024,62 @@
           }
         },
         "summary": "Rueda natal SVG (solo la rueda, en español, sin datos personales)"
+      }
+    },
+    "/v1/window": {
+      "post": {
+        "operationId": "window_v1_window_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Calc-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Calc-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WindowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WindowV1Body"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Barrido de una ventana UTC: signos, cambios y casas posibles (sin datos personales)"
       }
     }
   }

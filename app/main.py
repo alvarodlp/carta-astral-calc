@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from app.engine import selftest  # importar app.engine ANTES que kerykeion
 from app.errors import BodySizeLimitMiddleware, register_handlers
 from app.logging_setup import configure_logging
-from app.routes import meta, natal, wheel
+from app.routes import meta, natal, wheel, window
 from app.settings import get_settings
 
 logger = logging.getLogger("app.main")
@@ -72,6 +72,7 @@ def create_app() -> FastAPI:
     app.include_router(meta.router)
     app.include_router(natal.router)
     app.include_router(wheel.router)
+    app.include_router(window.router)
     return app
 
 

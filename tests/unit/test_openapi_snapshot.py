@@ -11,6 +11,7 @@ def test_openapi_coincide_con_publicado(make_app):
     assert actual == publicado, (
         "Regenera con 'uv run python tools/export_openapi.py' y revisa el cambio de contrato"
     )
-    for p in ("/v1/natal", "/v1/version", "/health"):
+    for p in ("/v1/natal", "/v1/window", "/v1/version", "/health"):
         assert p in actual["paths"]
     assert "ChartV1Body" in actual["components"]["schemas"]
+    assert "WindowV1Body" in actual["components"]["schemas"]

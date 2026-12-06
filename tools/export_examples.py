@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 import app.engine  # noqa: F401  (sella el entorno antes de importar kerykeion)
 from app.chart import compute_chart
+from app.window import compute_window
 
 UTC_T = datetime(1975, 3, 12, 5, 30, tzinfo=UTC)
 LAT, LON = 40.4168, -3.7038
@@ -22,6 +23,12 @@ LAT, LON = 40.4168, -3.7038
 EXAMPLES: dict[str, Callable[[], dict]] = {
     "natal_1975-03-12": lambda: compute_chart(UTC_T, LAT, LON, "exact").body,
     "natal_unknown_1975-03-12": lambda: compute_chart(UTC_T, LAT, LON, "unknown").body,
+    "window_1975-03-12_day": lambda: compute_window(
+        datetime(1975, 3, 12, tzinfo=UTC), datetime(1975, 3, 13, tzinfo=UTC), LAT, LON
+    ),
+    "window_1975-03-12_approx": lambda: compute_window(
+        datetime(1975, 3, 12, 3, 30, tzinfo=UTC), datetime(1975, 3, 12, 7, 30, tzinfo=UTC), LAT, LON
+    ),
 }
 
 
