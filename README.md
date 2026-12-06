@@ -58,6 +58,13 @@ ejemplo en `docs/examples/natal_1975-03-12.json` y perfil en `docs/CALC_PROFILE.
 Con `CALC_ENV=prod` (por defecto) el arranque exige `CALC_API_KEY` de al menos 32 caracteres y se
 desactivan `/docs` y `/redoc`.
 
+## Rueda SVG
+
+- `POST /v1/wheel`: solo la rueda natal. `POST /v1/aspect-grid`: solo la rejilla de aspectos. Ambas devuelven `image/svg+xml` con la clave `X-Calc-Key` y el mismo cuerpo que `/v1/natal` (`utc`, `lat`, `lon`) más `theme` (`classic` por defecto, `dark`, `black-and-white`) y `transparent_background` (false por defecto).
+- El idioma es siempre español (`ES`) y no es parámetro. Los aspectos dibujados son exactamente los de `chart.v1` (filtro de orbes aplicado antes de dibujar).
+- Los SVG se generan con `remove_css_variables=True` (compatibles con WeasyPrint) y se les eliminan `<title>`, `<desc>` y `aria-labelledby`, que filtraban fecha, hora y lugar. Respuesta con `Cache-Control: no-store`.
+- Tests de render (`pytest -m svg`) requieren Pango (WeasyPrint) y poppler (`pdftoppm`): `brew install poppler` / `apt install poppler-utils`. En macOS: `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run pytest -m svg`.
+
 ## Privacidad
 
 El servicio no tiene estado: no escribe en disco, no abre conexiones salientes (política `sealed` de
