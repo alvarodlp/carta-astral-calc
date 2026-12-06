@@ -19,6 +19,29 @@ CHART_TITLE = "Carta natal"
 _TITLE_RE = re.compile(r"<title\b[^>]*>.*?</title\s*>", re.DOTALL | re.IGNORECASE)
 _DESC_RE = re.compile(r"<desc\b[^>]*>.*?</desc\s*>", re.DOTALL | re.IGNORECASE)
 _ARIA_RE = re.compile(r"""\s+aria-labelledby\s*=\s*(?:'[^']*'|"[^"]*")""", re.IGNORECASE)
+_KR_HOUSE_RE = re.compile(r"""\s+kr:house\s*=\s*(?:'[^']*'|"[^"]*")""")
+_KR_ANGULARITY_RE = re.compile(r"""\s+kr:angularity\s*=\s*(?:'[^']*'|"[^"]*")""")
+_ANGLE_SYMBOL_RE = re.compile(
+    r"""<symbol\b[^>]*\bid\s*=\s*['"](?:Ascendant|Medium_Coeli|Imum_Coeli|Descendant|Pars_[A-Za-z_]+)['"][^>]*>.*?</symbol\s*>""",
+    re.DOTALL,
+)
+
+
+class _HouselessDrawer(ChartDrawer):
+    """ChartDrawer sin casas. Kerykeion 6.1.1 fijado (==); test de guarda en tests/unit/test_drawer_hooks.py."""
+
+    def _setup_single_wheel_houses(self, template_dict, houses_list):
+        template_dict["makeHouses"] = ""
+
+    def _setup_house_sectors(self, template_dict, houses_list, second_houses_list=None):
+        template_dict["makeHouseSectors"] = ""
+
+
+def strip_houseless_svg(svg: str) -> str:
+    """Quita atributos kr:house/kr:angularity y símbolos de ángulos (modo unknown)."""
+    svg = _KR_HOUSE_RE.sub("", svg)
+    svg = _KR_ANGULARITY_RE.sub("", svg)
+    return _ANGLE_SYMBOL_RE.sub("", svg)
 
 
 def clean_svg(svg: str) -> str:
@@ -32,7 +55,8 @@ def clean_svg(svg: str) -> str:
 
 
 def _drawer(computed: ComputedChart, theme: str, transparent_background: bool):
-    return ChartDrawer(
+    cls = _HouselessDrawer if computed.time_precision == "unknown" else ChartDrawer
+    return cls(
         computed.chart_data,
         theme=theme,
         chart_language=CHART_LANGUAGE,
@@ -42,15 +66,20 @@ def _drawer(computed: ComputedChart, theme: str, transparent_background: bool):
     )
 
 
+def _finish(computed: ComputedChart, svg: str) -> str:
+    svg = clean_svg(svg)
+    return strip_houseless_svg(svg) if computed.time_precision == "unknown" else svg
+
+
 def render_wheel(
     computed: ComputedChart, theme: str = "classic", transparent_background: bool = False
 ) -> str:
     d = _drawer(computed, theme, transparent_background)
-    return clean_svg(d.generate_wheel_only_svg_string(remove_css_variables=True))
+    return _finish(computed, d.generate_wheel_only_svg_string(remove_css_variables=True))
 
 
 def render_aspect_grid(
     computed: ComputedChart, theme: str = "classic", transparent_background: bool = False
 ) -> str:
     d = _drawer(computed, theme, transparent_background)
-    return clean_svg(d.generate_aspect_grid_only_svg_string(remove_css_variables=True))
+    return _finish(computed, d.generate_aspect_grid_only_svg_string(remove_css_variables=True))

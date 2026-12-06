@@ -15,7 +15,7 @@ _SVG_RESPONSES = {200: {"content": {"image/svg+xml": {}}, "description": "SVG en
 
 def _svg_response(req: WheelRequest, render: Callable[..., str]) -> Response:
     with calculo_sin_pii():
-        computed = compute_chart(req.utc, req.lat, req.lon)
+        computed = compute_chart(req.utc, req.lat, req.lon, req.time_precision)
         svg = render(computed, req.theme, req.transparent_background)
     return Response(
         content=svg,

@@ -63,14 +63,25 @@ def _body(subject: Any, body_id: str, with_house: bool = True) -> dict[str, Any]
     }
 
 
+def _houseless_subject(subject: Any) -> Any:
+    """Sujeto SOLO de dibujo: casa 1 en 0 grados y casa 7 en 180 (0 Aries a la izquierda).
+
+    Nunca se serializa (D-01): el JSON sale del sujeto real. Copias con model_copy.
+    """
+    fh = subject.first_house.model_copy(update={"abs_pos": 0.0, "position": 0.0, "sign": "Ari"})
+    sh = subject.seventh_house.model_copy(update={"abs_pos": 180.0, "position": 0.0, "sign": "Lib"})
+    return subject.model_copy(update={"first_house": fh, "seventh_house": sh})
+
+
 def compute_chart(
     utc: datetime, lat: float, lon: float, time_precision: str = "exact"
 ) -> ComputedChart:
     unknown = time_precision == "unknown"
     points = POINTS_NO_ANGLES if unknown else ACTIVE_POINTS
     subject = build_subject(utc, lat, lon, active_points=points)
+    draw_subject = _houseless_subject(subject) if unknown else subject
     chart_data = ChartDataFactory.create_natal_chart_data(
-        subject, active_points=points, active_aspects=KERYKEION_MAX_ORBS
+        draw_subject, active_points=points, active_aspects=KERYKEION_MAX_ORBS
     )
     # La MISMA lista filtrada alimenta el JSON y la rueda.
     keep = filter_aspects(list(chart_data.aspects))
