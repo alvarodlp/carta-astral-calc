@@ -12,7 +12,7 @@ services:
     mem_limit: 512m
     environment:
       CALC_API_KEY: ${CALC_API_KEY:?define CALC_API_KEY}
-      CALC_SOURCE_URL: ${CALC_SOURCE_URL:-https://example.invalid/carta-astral-calc}
+      CALC_SOURCE_URL: ${CALC_SOURCE_URL:?define CALC_SOURCE_URL}
     networks:
       - calc_internal
 

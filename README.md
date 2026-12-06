@@ -55,8 +55,8 @@ curl -s -X POST http://calc:8000/v1/natal \
 
 Contrato: `docs/openapi.json` (regenerar con `uv run python tools/export_openapi.py`; `--check` para verificar),
 ejemplo en `docs/examples/natal_1975-03-12.json` y perfil en `docs/CALC_PROFILE.md`.
-Con `CALC_ENV=prod` (por defecto) el arranque exige `CALC_API_KEY` de al menos 32 caracteres y se
-desactivan `/docs` y `/redoc`.
+Con `CALC_ENV=prod` (por defecto) el arranque exige `CALC_API_KEY` de al menos 32 caracteres y un
+`CALC_SOURCE_URL` real (`https://`, sin dominios `.invalid`/`example.*`), y se desactivan `/docs` y `/redoc`.
 
 ## Rueda SVG
 
@@ -75,7 +75,8 @@ Debe desplegarse solo en red interna.
 
 ```
 docker build -t carta-astral-calc:dev .
-CALC_API_KEY=$(openssl rand -hex 24) docker compose -f compose.example.yml up -d
+CALC_API_KEY=$(openssl rand -hex 24) CALC_SOURCE_URL=https://github.com/<usuario>/carta-astral-calc \
+  docker compose -f compose.example.yml up -d
 ```
 
 - La imagen es multi-stage, corre como usuario no root (uid 10001), con datos LEB2 descargados en build y
@@ -85,7 +86,7 @@ CALC_API_KEY=$(openssl rand -hex 24) docker compose -f compose.example.yml up -d
   (`internal: true`, sin salida a Internet). Un cliente (la app privada) se une a esa red. Nunca se debe
   enrutar `/v1/*` al exterior.
 - Variables de entorno: `CALC_ENV` (`prod` por defecto), `CALC_API_KEY` (obligatoria en prod, al menos
-  32 caracteres), `CALC_SOURCE_URL` (URL del código fuente, AGPL §13, expuesta en `/v1/version`),
+  32 caracteres), `CALC_SOURCE_URL` (URL del código fuente, AGPL §13, expuesta en `/v1/version`; obligatoria en prod),
   `CALC_EPH_DIR`, `CALC_MAX_BODY_BYTES`.
 - Contenedor con `read_only`, `cap_drop: ALL`, `no-new-privileges` y límite de memoria de 512 MB.
 

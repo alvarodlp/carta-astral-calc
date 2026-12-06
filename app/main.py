@@ -2,6 +2,7 @@
 
 import logging
 from contextlib import asynccontextmanager
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI
 
@@ -12,6 +13,15 @@ from app.routes import meta, natal, wheel
 from app.settings import get_settings
 
 logger = logging.getLogger("app.main")
+
+_DOMINIOS_FICTICIOS = (
+    "invalid",
+    "example",
+    "example.com",
+    "example.org",
+    "example.net",
+    "localhost",
+)
 
 _DESCRIPCION = (
     "Servicio de cálculo de cartas natales (chart.v1). Software libre bajo AGPL-3.0-or-later: "
@@ -25,10 +35,24 @@ async def lifespan(_: FastAPI):
     key = settings.api_key.get_secret_value() if settings.api_key else ""
     if settings.env == "prod" and len(key) < 32:
         raise RuntimeError("CALC_API_KEY es obligatoria en producción (mínimo 32 caracteres)")
+    if settings.env == "prod" and not source_url_valida(settings.source_url):
+        # AGPL §13: /v1/version.source_url es la oferta de código fuente; no puede ser ficticia.
+        raise RuntimeError(
+            "CALC_SOURCE_URL es obligatoria en producción (https:// real, sin dominios .invalid)"
+        )
     if settings.env != "prod" and not key:
         logger.warning("Sin CALC_API_KEY: los endpoints protegidos responderán 401")
     selftest()
     yield
+
+
+def source_url_valida(url: str) -> bool:
+    """URL pública del código fuente: `https://`, con host y sin marcadores de ejemplo."""
+    partes = urlsplit(url.strip())
+    host = (partes.hostname or "").lower()
+    if partes.scheme != "https" or not host:
+        return False
+    return not any(host == d or host.endswith("." + d) for d in _DOMINIOS_FICTICIOS)
 
 
 def create_app() -> FastAPI:

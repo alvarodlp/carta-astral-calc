@@ -37,7 +37,9 @@ def test_prod_clave_corta_aborta(make_app):
 def test_prod_sin_docs(make_app, api_key):
     from fastapi.testclient import TestClient
 
-    app = make_app(CALC_ENV="prod", CALC_API_KEY="x" * 40)
+    app = make_app(
+        CALC_ENV="prod", CALC_API_KEY="x" * 40, CALC_SOURCE_URL="https://github.com/u/calc"
+    )
     with TestClient(app) as c:
         assert c.get("/docs").status_code == 404
         assert c.get("/openapi.json").status_code == 404
