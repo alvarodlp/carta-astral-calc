@@ -23,7 +23,7 @@ def configure_engine(eph_dir: Path) -> None:
 
 configure_engine(get_settings().eph_dir)
 
-from kerykeion import AstrologicalSubjectFactory
+from kerykeion import AstrologicalSubjectFactory, ChartDataFactory  # noqa: F401
 
 ACTIVE_POINTS = [
     "Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune",

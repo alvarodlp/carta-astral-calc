@@ -1,5 +1,6 @@
 import pytest
 
+import app.engine  # noqa: F401  (configura libephemeris antes de importar kerykeion)
 from app.dignities import TRADITIONAL, dignities_for
 from app.profile import SIGN_ORDER
 
