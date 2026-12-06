@@ -40,7 +40,7 @@ Todos los cuerpos son JSON. `/health` y `/v1/version` no requieren clave; `/v1/n
 
 | Método | Ruta | Descripción |
 |--------|------|-------------|
-| `POST` | `/v1/natal` | `{"utc": "...Z", "lat": .., "lon": ..}` -> cuerpo `chart.v1` |
+| `POST` | `/v1/natal` | `{"utc": "...Z", "lat": .., "lon": .., "time_precision": "exact\|approx\|unknown"}` (`time_precision` opcional, por defecto `exact`) -> cuerpo `chart.v1`; con `unknown` sin ángulos, casas ni Parte de la Fortuna |
 | `GET` | `/v1/version` | Versiones del motor, perfil de cálculo, hashes de datos y `source_url` |
 | `GET` | `/health` | `{"status": "ok"}` |
 
@@ -60,7 +60,7 @@ Con `CALC_ENV=prod` (por defecto) el arranque exige `CALC_API_KEY` de al menos 3
 
 ## Rueda SVG
 
-- `POST /v1/wheel`: solo la rueda natal. `POST /v1/aspect-grid`: solo la rejilla de aspectos. Ambas devuelven `image/svg+xml` con la clave `X-Calc-Key` y el mismo cuerpo que `/v1/natal` (`utc`, `lat`, `lon`) más `theme` (`classic` por defecto, `dark`, `black-and-white`) y `transparent_background` (false por defecto).
+- `POST /v1/wheel`: solo la rueda natal. `POST /v1/aspect-grid`: solo la rejilla de aspectos. Ambas devuelven `image/svg+xml` con la clave `X-Calc-Key` y el mismo cuerpo que `/v1/natal` (`utc`, `lat`, `lon`, `time_precision`) más `theme` (`classic` por defecto, `dark`, `black-and-white`) y `transparent_background` (false por defecto).
 - El idioma es siempre español (`ES`) y no es parámetro. Los aspectos dibujados son exactamente los de `chart.v1` (filtro de orbes aplicado antes de dibujar).
 - Los SVG se generan con `remove_css_variables=True` (compatibles con WeasyPrint) y se les eliminan `<title>`, `<desc>` y `aria-labelledby`, que filtraban fecha, hora y lugar. Respuesta con `Cache-Control: no-store`.
 - Tests de render (`pytest -m svg`) requieren Pango (WeasyPrint) y poppler (`pdftoppm`): `brew install poppler` / `apt install poppler-utils`. En macOS: `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run pytest -m svg`.

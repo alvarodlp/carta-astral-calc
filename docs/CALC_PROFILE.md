@@ -1,4 +1,4 @@
-# Perfil de cálculo (`calc-profile.1`)
+# Perfil de cálculo (`calc-profile.2`)
 
 Reglas de interpretación del servicio. Viven en `app/profile.py`, `app/aspects.py` y
 `app/dignities.py` y se devuelven en cada respuesta como `calc_profile`.
@@ -11,6 +11,18 @@ Reglas de interpretación del servicio. Viven en `app/profile.py`, `app/aspects.
 - Parte de la Fortuna con secta: de día ASC + Luna − Sol; de noche ASC + Sol − Luna. No tiene aspectos.
 - Por encima del círculo polar (≈ 66,56°) Placidus no existe: se usa **Porphyry** y `limitations`
   incluye `house_system_fallback_porphyry`. Nunca se lanza excepción por la latitud.
+
+## Hora desconocida (`time_precision=unknown`)
+
+`time_precision` admite `exact` (por defecto), `approx` y `unknown`. `approx` calcula igual que
+`exact` (solo sirve de trazabilidad). Con `unknown` el servicio **nunca** emite:
+
+- ángulos (`angles: null`), casas (`houses: []`) ni casa por cuerpo (`house: null`);
+- Parte de la Fortuna (depende del Ascendente);
+- aspectos a `asc`/`mc`.
+
+`limitations` lo declara con los códigos estables, en este orden: `no_angles`, `no_houses`,
+`no_part_of_fortune`. Longitud y signo de los cuerpos comunes coinciden con el modo `exact`.
 
 ## Aspectos
 

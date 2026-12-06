@@ -1,5 +1,6 @@
 {
   "schema_version": "chart.v1",
+  "time_precision": "exact",
   "engine": {
     "name": "kerykeion",
     "version": "6.1.1",
@@ -445,7 +446,7 @@
   ],
   "limitations": [],
   "calc_profile": {
-    "version": "calc-profile.1",
+    "version": "calc-profile.2",
     "zodiac": "tropical",
     "house_system": "placidus",
     "house_system_fallback": {
@@ -519,6 +520,20 @@
     "date_range_utc": {
       "min": "1850-01-01T00:00:00Z",
       "max_exclusive": "2150-01-01T00:00:00Z"
+    },
+    "unknown_time": {
+      "omits": [
+        "angles",
+        "houses",
+        "body_house",
+        "part_of_fortune",
+        "angle_aspects"
+      ],
+      "limitations": [
+        "no_angles",
+        "no_houses",
+        "no_part_of_fortune"
+      ]
     },
     "delta_t_model": "libephemeris default (smh2016)"
   }

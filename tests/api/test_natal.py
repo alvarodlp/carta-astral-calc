@@ -12,7 +12,8 @@ def test_natal_ok(client, auth_headers):
     assert d["schema_version"] == "chart.v1"
     assert len(d["bodies"]) == 14
     assert len(d["houses"]) == 12
-    assert d["calc_profile"]["version"] == "calc-profile.1"
+    assert d["calc_profile"]["version"] == "calc-profile.2"
+    assert d["time_precision"] == "exact"
     assert d["engine"]["version"] == "6.1.1"
 
 
