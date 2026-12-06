@@ -28,7 +28,7 @@ def test_compose_internal_network_without_ports():
     c = _read("compose.example.yml")
     assert "internal: true" in c
     assert "read_only: true" in c
-    assert not re.search(r"^\s+ports:", c, re.M)
+    assert not re.search(r"^\s+ports:", c, re.MULTILINE)
 
 
 def test_dockerignore():
