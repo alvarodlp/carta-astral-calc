@@ -1,8 +1,10 @@
 """Manejadores de error sin eco de datos de entrada y límite de tamaño de cuerpo."""
 
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -16,6 +18,7 @@ _MENSAJES = {
     404: ("not_found", "Recurso no encontrado"),
     405: ("method_not_allowed", "Método no permitido"),
     413: ("payload_too_large", "El cuerpo de la petición es demasiado grande"),
+    500: ("internal_error", "Error interno del servicio de cálculo"),
 }
 
 
@@ -43,6 +46,23 @@ async def _http_handler(_: Request, exc: StarletteHTTPException) -> JSONResponse
 async def _unhandled_handler(_: Request, exc: Exception) -> JSONResponse:
     logger.error("Error interno no controlado (%s)", type(exc).__name__)
     return _error(500, "internal_error", "Error interno del servicio de cálculo")
+
+
+@contextmanager
+def calculo_sin_pii() -> Iterator[None]:
+    """Convierte cualquier fallo del cálculo en un 500 sin mensaje ni contexto encadenado.
+
+    El mensaje original (p. ej. de `KerykeionException` o de un `ValidationError` de Pydantic)
+    puede llevar coordenadas o fechas; si se dejara escapar, Starlette lo relanzaría y uvicorn lo
+    registraría con traza completa en `uvicorn.error` (WR-01).
+    """
+    try:
+        yield
+    except HTTPException:
+        raise
+    except Exception as exc:  # noqa: BLE001 — cualquier fallo se sanea a 500
+        logger.error("Fallo de cálculo (%s)", type(exc).__name__)
+        raise HTTPException(status_code=500) from None
 
 
 def register_handlers(app: FastAPI) -> None:

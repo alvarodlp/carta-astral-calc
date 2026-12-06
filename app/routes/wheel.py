@@ -3,6 +3,7 @@ from collections.abc import Callable
 from fastapi import APIRouter, Depends, Response
 
 from app.chart import compute_chart
+from app.errors import calculo_sin_pii
 from app.schemas import WheelRequest
 from app.security import require_calc_key
 from app.svg import render_aspect_grid, render_wheel
@@ -13,8 +14,9 @@ _SVG_RESPONSES = {200: {"content": {"image/svg+xml": {}}, "description": "SVG en
 
 
 def _svg_response(req: WheelRequest, render: Callable[..., str]) -> Response:
-    computed = compute_chart(req.utc, req.lat, req.lon)
-    svg = render(computed, req.theme, req.transparent_background)
+    with calculo_sin_pii():
+        computed = compute_chart(req.utc, req.lat, req.lon)
+        svg = render(computed, req.theme, req.transparent_background)
     return Response(
         content=svg,
         media_type="image/svg+xml; charset=utf-8",
