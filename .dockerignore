@@ -1,0 +1,12 @@
+.git
+.venv
+.venv-oracle
+data/eph
+data/oracle
+tests
+tools/golden
+docs
+__pycache__
+.pytest_cache
+.ruff_cache
+.github

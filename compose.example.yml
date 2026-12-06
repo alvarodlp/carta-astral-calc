@@ -1,0 +1,21 @@
+# Ejemplo de despliegue interno. El despliegue real es de la Fase 8.
+# La app privada se unirá a la red `calc_internal` en la Fase 8; Caddy nunca enruta /v1/* al exterior.
+# No hay clave de publicación de puertos: el servicio solo es alcanzable desde la red interna.
+services:
+  calc:
+    build: .
+    read_only: true
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    environment:
+      CALC_API_KEY: ${CALC_API_KEY:?define CALC_API_KEY}
+      CALC_SOURCE_URL: ${CALC_SOURCE_URL:-https://example.invalid/carta-astral-calc}
+    networks:
+      - calc_internal
+
+networks:
+  calc_internal:
+    internal: true

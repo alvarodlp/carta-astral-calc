@@ -71,6 +71,25 @@ El servicio no tiene estado: no escribe en disco, no abre conexiones salientes (
 libephemeris) y no registra cuerpos de petición ni coordenadas ni instantes. Los tests lo verifican.
 Debe desplegarse solo en red interna.
 
-## Docker
+## Despliegue (red interna)
 
-Se documenta al completar el plan correspondiente de la fase.
+```
+docker build -t carta-astral-calc:dev .
+CALC_API_KEY=$(openssl rand -hex 24) docker compose -f compose.example.yml up -d
+```
+
+- La imagen es multi-stage, corre como usuario no root (uid 10001), con datos LEB2 descargados en build y
+  verificados por SHA-256 (`data/eph.sha256`; el build falla si no coinciden), sin herramientas de oráculo
+  y con la política `sealed` de libephemeris.
+- `compose.example.yml` no publica puertos: el servicio solo es accesible desde la red `calc_internal`
+  (`internal: true`, sin salida a Internet). Un cliente (la app privada) se une a esa red. Nunca se debe
+  enrutar `/v1/*` al exterior.
+- Variables de entorno: `CALC_ENV` (`prod` por defecto), `CALC_API_KEY` (obligatoria en prod, al menos
+  32 caracteres), `CALC_SOURCE_URL` (URL del código fuente, AGPL §13, expuesta en `/v1/version`),
+  `CALC_EPH_DIR`, `CALC_MAX_BODY_BYTES`.
+- Contenedor con `read_only`, `cap_drop: ALL`, `no-new-privileges` y límite de memoria de 512 MB.
+
+## CI
+
+`.github/workflows/ci.yml` ejecuta lint, tests unitarios/API/integración, la suite dorada (`-m golden`), la
+suite SVG (`-m svg`) y la comprobación del OpenAPI.
